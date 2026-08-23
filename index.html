@@ -3,179 +3,58 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>
-  (function () {
-    var saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") {
-      document.documentElement.setAttribute("data-theme", saved);
-    }
-  })();
-</script>
-<title>무료 은퇴자산계산기 - 은퇴자산 시뮬레이션, 경제적 자유(FIRE) 계산기</title>
-<meta name="description" content="현재 자산과 저축액, 예상 수익률을 입력해 은퇴 시점 자산을 시뮬레이션하고, 안전인출률(SWR) 기준으로 경제적 자유에 필요한 자산과 예상 도달 시점을 무료로 계산해보세요." />
-<meta name="keywords" content="은퇴자산계산기,경제적자유계산기,파이어계산기,FIRE계산기,은퇴계산기,조기은퇴계산기,안전인출률" />
+<title>무료 은퇴자산계산기 - 포트폴리오 백테스트로 이동</title>
+<meta name="description" content="은퇴자산계산기는 포트폴리오 백테스트 사이트의 '은퇴계산기' 탭으로 통합되었습니다. 잠시 후 자동으로 이동합니다." />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://zorlain.github.io/retirement-calculator/" />
+<link rel="canonical" href="https://zorlain.github.io/asset-allocation-calculator/" />
 <meta name="google-site-verification" content="mv-oXvo6ZrAOkqeYce0jNg3vF7Jf_Q9YJhgHb22YaSU" />
 
 <meta property="og:type" content="website" />
-<meta property="og:title" content="무료 은퇴자산계산기 - 은퇴자산 시뮬레이션, 경제적 자유(FIRE) 계산기" />
-<meta property="og:description" content="현재 자산과 저축액, 예상 수익률로 은퇴 시점 자산을 시뮬레이션하고, 안전인출률(SWR) 기준으로 경제적 자유 자산과 예상 도달 시점을 무료로 계산해보세요." />
-<meta property="og:url" content="https://zorlain.github.io/retirement-calculator/" />
+<meta property="og:title" content="무료 은퇴자산계산기 - 포트폴리오 백테스트로 이동" />
+<meta property="og:description" content="은퇴자산계산기는 포트폴리오 백테스트 사이트의 '은퇴계산기' 탭으로 통합되었습니다." />
+<meta property="og:url" content="https://zorlain.github.io/asset-allocation-calculator/" />
 <meta property="og:locale" content="ko_KR" />
 
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="무료 은퇴자산계산기" />
-<meta name="twitter:description" content="은퇴자산 시뮬레이션과 경제적 자유 자산을 무료로 바로 계산합니다." />
-
+<meta http-equiv="refresh" content="0; url=https://zorlain.github.io/asset-allocation-calculator/#retirement" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A6%3C/text%3E%3C/svg%3E" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<link rel="stylesheet" href="css/style.css?v=16" />
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f1115;
+    color: #f5f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+    text-align: center;
+    padding: 24px;
+  }
+  .box { max-width: 420px; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  p { color: #a3a8b3; font-size: 14.5px; line-height: 1.6; margin: 0 0 20px; }
+  a {
+    display: inline-block;
+    background: #3b82f6;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+</style>
+<script>
+  location.replace("https://zorlain.github.io/asset-allocation-calculator/#retirement");
+</script>
 </head>
 <body>
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-group">
-      <div class="sidebar-group-label">🎰 복권</div>
-      <a class="sidebar-link" href="https://zorlain.github.io/lotto-generator/">🎱 로또·연금복권 번호 생성기</a>
-    </div>
-    <div class="sidebar-group">
-      <div class="sidebar-group-label">💰 재테크</div>
-      <a class="sidebar-link active" href="https://zorlain.github.io/retirement-calculator/">🏦 은퇴자산계산기</a>
-      <a class="sidebar-link" href="https://zorlain.github.io/asset-allocation-calculator/">📊 포트폴리오 백테스트</a>
-    </div>
-  </aside>
-  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-
-  <div class="main-content">
-  <div class="page">
-
-  <header class="hero">
-    <h1>🏦 은퇴자산계산기</h1>
-    <p>은퇴 자산을 시뮬레이션하고, 경제적 자유에 필요한 자산과 예상 도달 시점을 계산합니다.</p>
-    <div class="hero-actions">
-      <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="메뉴 열기">☰</button>
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크/라이트 모드 전환">🌙</button>
-    </div>
-  </header>
-
-  <!-- 목표 자산 + 필요 저축액 + 진행률 (통합) -->
-  <section class="card">
-    <h2>
-      🏝️ 목표 자산 계산 (낙원 금액)
-      <button type="button" class="info-btn" aria-label="자세히 보기">
-        <span aria-hidden="true">ⓘ</span>
-        <span class="info-tooltip">
-          <b>실질 인출률</b>: 예상 연 수익률에서 인플레이션을 뺀 값입니다. 은퇴 후 이 비율만큼만
-          인출해서 쓰면 자산의 실질 가치가 잘 줄어들지 않는다고 가정하고, 원하는 생활비를 충당하는 데
-          필요한 자산을 이 비율로 역산합니다.
-        </span>
-      </button>
-    </h2>
-    <p class="card-desc-short">원하는 월 생활비와 은퇴 조건을 입력하면, 낙원을 이루기 위한 목표 자산과 필요 월 저축액을 계산합니다.</p>
-
-    <div class="field-group">
-      <label for="saving-current-asset">현재 자산</label>
-      <div class="field-input-wrap">
-        <input type="text" autocomplete="off" inputmode="numeric" id="saving-current-asset" placeholder="예: 5,000" />
-        <span class="field-suffix">만원</span>
-      </div>
-    </div>
-    <div class="field-group">
-      <label for="goal-spend">원하는 월 생활비 (현재 기준)</label>
-      <div class="field-input-wrap">
-        <input type="text" autocomplete="off" inputmode="numeric" id="goal-spend" placeholder="예: 300" />
-        <span class="field-suffix">만원</span>
-      </div>
-    </div>
-    <div class="field-row">
-      <div class="field-group">
-        <label for="goal-rate">예상 연 수익률</label>
-        <div class="field-input-wrap">
-          <input type="text" autocomplete="off" inputmode="decimal" id="goal-rate" placeholder="예: 7" />
-          <span class="field-suffix">%</span>
-        </div>
-      </div>
-      <div class="field-group">
-        <label for="goal-years">은퇴 시기</label>
-        <div class="field-input-wrap">
-          <input type="text" autocomplete="off" inputmode="numeric" id="goal-years" placeholder="예: 20" />
-          <span class="field-suffix">년 후</span>
-        </div>
-      </div>
-    </div>
-    <div class="field-group">
-      <label for="goal-inflation">저축 증감율 (인플레이션)</label>
-      <div class="field-input-wrap">
-        <input type="text" autocomplete="off" inputmode="decimal" id="goal-inflation" placeholder="예: 3" value="3" />
-        <span class="field-suffix">%</span>
-      </div>
-    </div>
-
-    <div class="result-panel">
-      <div id="goal-result"></div>
-      <div class="result-block" id="saving-result"></div>
-    </div>
-  </section>
-
-  <!-- 은퇴 후 자산 소진 검증 -->
-  <section class="card">
-    <div class="card-split">
-      <div class="card-split-inputs">
-        <h2>
-          📉 은퇴 후 자산 소진 검증
-          <button type="button" class="info-btn" aria-label="자세히 보기">
-            <span aria-hidden="true">ⓘ</span>
-            <span class="info-tooltip">
-              은퇴 시점 자산에서 매달 생활비를 인출하면서, 그 생활비가 매년 인플레이션만큼 늘어난다고
-              가정해 자산이 몇 년 동안 유지되는지 월 단위로 시뮬레이션합니다.
-            </span>
-          </button>
-        </h2>
-        <p class="card-desc-short" id="depletion-context">먼저 위에서 목표 자산을 계산합니다.</p>
-
-        <div class="field-group">
-          <label for="depletion-asset">은퇴 시점 자산</label>
-          <div class="field-input-wrap">
-            <input type="text" autocomplete="off" inputmode="numeric" id="depletion-asset" placeholder="예: 50,000" />
-            <span class="field-suffix">만원</span>
-          </div>
-        </div>
-        <div class="field-group">
-          <label for="depletion-withdrawal">월 인출액 (생활비)</label>
-          <div class="field-input-wrap">
-            <input type="text" autocomplete="off" inputmode="numeric" id="depletion-withdrawal" placeholder="예: 300" />
-            <span class="field-suffix">만원</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card-split-result">
-        <div id="depletion-result"></div>
-      </div>
-    </div>
-
-    <p class="tip-text" style="margin-top:24px;">
-      Tip. 위에서 계산한 목표 자산·수익률·인플레이션이 아래 단계에 자동으로 채워집니다. 값은
-      직접 바꿔서 다른 조건도 확인할 수 있습니다.<br />
-      Tip. 자산 소진 시뮬레이션은 최대 60년까지만 계산합니다. 60년 후에도 자산이 남아있으면
-      소진되지 않는 것으로 판단합니다.
-    </p>
-  </section>
-
-  <footer>
-    이 계산기는 매달 복리 성장과 일정한 안전인출률(SWR)을 가정한 참고용 시뮬레이션이며, 실제 투자수익률·물가상승률·세금 등에
-    따라 결과가 크게 달라질 수 있습니다. 중요한 은퇴·투자 계획은 반드시 전문가와 상담하세요.
-  </footer>
-
+  <div class="box">
+    <h1>은퇴자산계산기가 포트폴리오 백테스트로 통합되었습니다</h1>
+    <p>자동으로 이동하지 않는다면 아래 버튼을 눌러주세요.</p>
+    <a href="https://zorlain.github.io/asset-allocation-calculator/#retirement">은퇴계산기로 이동</a>
   </div>
-  </div>
-</div>
-
-<script src="js/app.js?v=9"></script>
 </body>
 </html>
