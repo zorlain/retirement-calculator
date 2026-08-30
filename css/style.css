@@ -1,43 +1,41 @@
-/* 타이머·시계 사이트(clock-timer)와 통일한 다크 퍼스트 + 앰버(LED) 액센트 디자인.
-   1차 버튼은 다크 모드에서 앰버 알약, 라이트 모드에서 캔버스 반대색(검정) 알약.
-   그림자 완전 배제. data-theme="light"로 라이트 모드 전환. */
+/* 레볼루트(Revolut) 디자인 언어 — 계산기류 사이트는 라이트가 기본값(로또/연금복권은 다크
+   기본값). 코발트 바이올렛 포인트(버튼 표면 X, 아껴서 사용), 1차 버튼은 캔버스 반대색 알약,
+   그림자 완전 배제. data-theme="dark"로 다크 모드 전환. */
 :root {
-  --bg: #000000;
-  --card: #131313;
-  --card-elevated: #1d1d1d;
-  --text: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.66);
-  --border: rgba(255, 255, 255, 0.1);
-  --accent: #ffb020;
-  --accent-hover: #e6a01c;
-  --accent-soft: rgba(255, 176, 32, 0.14);
-  --accent-on: #17110a;
-  --chart-fill: #e6a01c;
-  --btn-primary-bg: #ffb020;
-  --btn-primary-text: #17110a;
-  --btn-primary-pressed: #e09710;
-  --hover-tint: rgba(255, 255, 255, 0.07);
-
-  --positive: #2c9e44;
-  --negative: #d8314f;
-}
-
-:root[data-theme="light"] {
   --bg: #ffffff;
   --card: #f7f7f8;
   --card-elevated: #ececef;
   --text: #0a0a0a;
   --text-muted: rgba(10, 10, 10, 0.62);
   --border: rgba(10, 10, 10, 0.12);
-  --accent: #d9770a;
-  --accent-hover: #c26a09;
-  --accent-soft: rgba(217, 119, 10, 0.12);
+  --accent: #494fdf;
+  --accent-hover: #4046c8;
+  --accent-soft: rgba(73, 79, 223, 0.12);
   --accent-on: #ffffff;
-  --chart-fill: #d9770a;
+  --chart-fill: #494fdf;
   --btn-primary-bg: #0a0a0a;
   --btn-primary-text: #ffffff;
   --btn-primary-pressed: #2e2e2e;
   --hover-tint: rgba(10, 10, 10, 0.06);
+
+  --positive: #2c9e44;
+  --negative: #d8314f;
+}
+
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --card: #16181a;
+  --card-elevated: #1f2226;
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.72);
+  --border: rgba(255, 255, 255, 0.12);
+  --accent-hover: #4f55f1;
+  --accent-soft: rgba(73, 79, 223, 0.16);
+  --chart-fill: #3a40c4;
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #000000;
+  --btn-primary-pressed: #c9c9cd;
+  --hover-tint: rgba(255, 255, 255, 0.08);
 }
 
 /* 테마 토글 버튼 */
